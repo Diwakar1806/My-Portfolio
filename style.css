@@ -648,6 +648,30 @@ h3 {
     --card-color: var(--blue);
 }
 
+.skill-card:nth-child(6) {
+    --card-color: var(--indigo);
+}
+
+.skill-card:nth-child(7) {
+    --card-color: var(--violet);
+}
+
+.skill-card:nth-child(8) {
+    --card-color: linear-gradient(90deg, var(--red), var(--orange));
+}
+
+.skill-card:nth-child(9) {
+    --card-color: linear-gradient(90deg, var(--yellow), var(--green));
+}
+
+.skill-card:nth-child(10) {
+    --card-color: linear-gradient(90deg, var(--blue), var(--indigo));
+}
+
+.skill-card:nth-child(11) {
+    --card-color: linear-gradient(90deg, var(--violet), var(--red));
+}
+
 .project-card:nth-child(1) {
     --card-color: linear-gradient(90deg, var(--indigo), var(--blue));
 }
