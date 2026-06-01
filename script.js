@@ -4,6 +4,12 @@ const contactForm = document.getElementById("contact-form");
 const successMessage = document.getElementById("success-message");
 const heroSection = document.getElementById("home");
 const profileOrbit = document.getElementById("profile-orbit");
+const skillsTrack = document.getElementById("skills-track");
+const skillsViewport = document.querySelector(".skills-viewport");
+const skillCards = skillsTrack ? Array.from(skillsTrack.querySelectorAll(".skill-card")) : [];
+const skillPrevButton = document.getElementById("skill-prev");
+const skillNextButton = document.getElementById("skill-next");
+const skillCounter = document.getElementById("skill-counter");
 
 const fields = {
     name: {
@@ -30,6 +36,7 @@ const fields = {
 
 const emailRegex = /^(?!.*\.\.)(?!.*@.*@)[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,62}[A-Za-z0-9])?@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z]{2,})+$/;
 let successTimer;
+let activeSkillIndex = 0;
 
 function closeMobileMenu() {
     navLinks.classList.remove("active");
@@ -77,6 +84,53 @@ if ("IntersectionObserver" in window && heroSection && profileOrbit) {
     );
 
     heroObserver.observe(heroSection);
+}
+
+function updateSkillFlashcard() {
+    if (!skillsTrack || skillCards.length === 0) {
+        return;
+    }
+
+    skillsTrack.style.transform = `translateX(-${activeSkillIndex * 100}%)`;
+
+    skillCards.forEach((card, index) => {
+        const isActive = index === activeSkillIndex;
+
+        card.classList.toggle("is-active", isActive);
+        card.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    if (skillCounter) {
+        skillCounter.textContent = `${activeSkillIndex + 1} / ${skillCards.length}`;
+    }
+}
+
+function showSkillFlashcard(direction) {
+    if (skillCards.length === 0) {
+        return;
+    }
+
+    activeSkillIndex = (activeSkillIndex + direction + skillCards.length) % skillCards.length;
+    updateSkillFlashcard();
+}
+
+if (skillsTrack && skillsViewport && skillCards.length > 0 && skillPrevButton && skillNextButton) {
+    skillPrevButton.addEventListener("click", () => showSkillFlashcard(-1));
+    skillNextButton.addEventListener("click", () => showSkillFlashcard(1));
+
+    skillsViewport.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            showSkillFlashcard(-1);
+        }
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showSkillFlashcard(1);
+        }
+    });
+
+    updateSkillFlashcard();
 }
 
 menuToggle.addEventListener("click", () => {

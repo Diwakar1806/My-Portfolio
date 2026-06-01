@@ -126,51 +126,68 @@
                 <h2>Technical Skills</h2>
             </div>
 
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <h3>HTML</h3>
-                    <p>Semantic structure, accessible markup, and clean page organization.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>CSS</h3>
-                    <p>Responsive layouts, modern styling, animation, Flexbox, and Grid.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>JavaScript</h3>
-                    <p>Interactive interfaces, DOM handling, validation, and browser behavior.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>PHP</h3>
-                    <p>Server-side scripting, form handling, and dynamic web page logic.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>MySQL</h3>
-                    <p>Relational database design, queries, records, and data management.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>C Language</h3>
-                    <p>Programming fundamentals, control structures, functions, arrays, and problem solving.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>Python</h3>
-                    <p>Readable scripting, automation basics, data handling, and practical application logic.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>Java</h3>
-                    <p>Object-oriented programming, classes, methods, collections, and backend fundamentals.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>AWS</h3>
-                    <p>Cloud fundamentals, deployment concepts, scalable services, and basic infrastructure awareness.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>Networking</h3>
-                    <p>Core networking concepts, protocols, IP addressing, and communication fundamentals.</p>
-                </article>
-                <article class="skill-card">
-                    <h3>DBMS</h3>
-                    <p>Database models, normalization, SQL concepts, transactions, and structured data management.</p>
-                </article>
+            <div class="skills-carousel" aria-label="Technical skills flashcards">
+                <button class="skill-arrow skill-arrow-left" id="skill-prev" type="button" aria-label="Previous skill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                </button>
+
+                <div class="skills-viewport" tabindex="0" aria-label="Use left and right arrows to browse skills">
+                    <div class="skills-grid" id="skills-track">
+                        <article class="skill-card">
+                            <h3>HTML</h3>
+                            <p>Semantic structure, accessible markup, and clean page organization.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>CSS</h3>
+                            <p>Responsive layouts, modern styling, animation, Flexbox, and Grid.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>JavaScript</h3>
+                            <p>Interactive interfaces, DOM handling, validation, and browser behavior.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>PHP</h3>
+                            <p>Server-side scripting, form handling, and dynamic web page logic.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>MySQL</h3>
+                            <p>Relational database design, queries, records, and data management.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>C Language</h3>
+                            <p>Programming fundamentals, control structures, functions, arrays, and problem solving.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>Python</h3>
+                            <p>Readable scripting, automation basics, data handling, and practical application logic.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>Java</h3>
+                            <p>Object-oriented programming, classes, methods, collections, and backend fundamentals.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>AWS</h3>
+                            <p>Cloud fundamentals, deployment concepts, scalable services, and basic infrastructure awareness.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>Networking</h3>
+                            <p>Core networking concepts, protocols, IP addressing, and communication fundamentals.</p>
+                        </article>
+                        <article class="skill-card">
+                            <h3>DBMS</h3>
+                            <p>Database models, normalization, SQL concepts, transactions, and structured data management.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <button class="skill-arrow skill-arrow-right" id="skill-next" type="button" aria-label="Next skill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </button>
+                <p class="skill-counter" id="skill-counter" aria-live="polite">1 / 11</p>
             </div>
         </section>
 
