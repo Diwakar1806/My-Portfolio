@@ -37,6 +37,7 @@ const fields = {
 const emailRegex = /^(?!.*\.\.)(?!.*@.*@)[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,62}[A-Za-z0-9])?@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z]{2,})+$/;
 let successTimer;
 let activeSkillIndex = 0;
+let autoSlideTimer = null;
 
 function closeMobileMenu() {
     navLinks.classList.remove("active");
@@ -114,6 +115,20 @@ function updateSkillFlashcard() {
     }
 }
 
+function startAutoSlide(intervalMs = 5000) {
+    stopAutoSlide();
+    autoSlideTimer = window.setInterval(() => {
+        showSkillFlashcard(1);
+    }, intervalMs);
+}
+
+function stopAutoSlide() {
+    if (autoSlideTimer) {
+        window.clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+    }
+}
+
 function showSkillFlashcard(direction) {
     if (skillCards.length === 0) {
         return;
@@ -124,22 +139,47 @@ function showSkillFlashcard(direction) {
 }
 
 if (skillsTrack && skillsViewport && skillCards.length > 0 && skillPrevButton && skillNextButton) {
-    skillPrevButton.addEventListener("click", () => showSkillFlashcard(-1));
-    skillNextButton.addEventListener("click", () => showSkillFlashcard(1));
+    skillPrevButton.addEventListener("click", () => {
+        showSkillFlashcard(-1);
+        startAutoSlide();
+    });
+
+    skillNextButton.addEventListener("click", () => {
+        showSkillFlashcard(1);
+        startAutoSlide();
+    });
 
     skillsViewport.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft") {
             event.preventDefault();
             showSkillFlashcard(-1);
+            startAutoSlide();
         }
 
         if (event.key === "ArrowRight") {
             event.preventDefault();
             showSkillFlashcard(1);
+            startAutoSlide();
+        }
+    });
+
+    // Pause auto-slide on hover/focus and resume on leave/blur
+    skillsViewport.addEventListener("mouseenter", stopAutoSlide);
+    skillsViewport.addEventListener("mouseleave", () => startAutoSlide());
+    skillsViewport.addEventListener("focusin", stopAutoSlide);
+    skillsViewport.addEventListener("focusout", () => startAutoSlide());
+
+    // Pause when page is hidden, resume when visible
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopAutoSlide();
+        } else {
+            startAutoSlide();
         }
     });
 
     updateSkillFlashcard();
+    startAutoSlide();
 }
 
 menuToggle.addEventListener("click", () => {
