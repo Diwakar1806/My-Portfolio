@@ -2,6 +2,8 @@ const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 const contactForm = document.getElementById("contact-form");
 const successMessage = document.getElementById("success-message");
+const heroSection = document.getElementById("home");
+const profileOrbit = document.getElementById("profile-orbit");
 
 const fields = {
     name: {
@@ -51,6 +53,30 @@ function clearError(field) {
 function clearSuccessMessage() {
     window.clearTimeout(successTimer);
     successMessage.textContent = "";
+}
+
+function setProfileLayout(isExpanded) {
+    if (!profileOrbit) {
+        return;
+    }
+
+    profileOrbit.classList.toggle("is-expanded", isExpanded);
+}
+
+if ("IntersectionObserver" in window && heroSection && profileOrbit) {
+    const heroObserver = new IntersectionObserver(
+        (entries) => {
+            const heroEntry = entries[0];
+            const heroIsMostlyVisible = heroEntry.isIntersecting && heroEntry.intersectionRatio >= 0.52;
+
+            setProfileLayout(!heroIsMostlyVisible);
+        },
+        {
+            threshold: [0, 0.25, 0.52, 0.75, 1]
+        }
+    );
+
+    heroObserver.observe(heroSection);
 }
 
 menuToggle.addEventListener("click", () => {
