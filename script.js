@@ -91,7 +91,16 @@ function updateSkillFlashcard() {
         return;
     }
 
-    skillsTrack.style.transform = `translateX(-${activeSkillIndex * 100}%)`;
+    // compute translate offset based on actual card width + gap so one card is centered in the viewport
+    const firstCard = skillCards[0];
+    const cardRect = firstCard.getBoundingClientRect();
+    const cardWidth = Math.round(cardRect.width);
+    // get gap between flex items (may be empty string in some browsers)
+    const trackStyle = window.getComputedStyle(skillsTrack);
+    const gap = parseFloat(trackStyle.gap) || 0;
+    const offset = activeSkillIndex * (cardWidth + gap);
+
+    skillsTrack.style.transform = `translateX(-${offset}px)`;
 
     skillCards.forEach((card, index) => {
         const isActive = index === activeSkillIndex;
@@ -149,6 +158,8 @@ window.addEventListener("resize", () => {
     if (window.innerWidth > 768) {
         closeMobileMenu();
     }
+    // recompute carousel positioning when the viewport or card sizes change
+    updateSkillFlashcard();
 });
 
 contactForm.addEventListener("submit", (event) => {

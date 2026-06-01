@@ -611,6 +611,9 @@ h3 {
     overflow: hidden;
     padding: 16px 0;
     outline: none;
+    /* show a single card at a time */
+    width: 260px;
+    margin: 0 auto;
 }
 
 .skills-viewport:focus-visible {
@@ -620,7 +623,7 @@ h3 {
 
 .skills-grid {
     display: flex;
-    gap: 0;
+    gap: 18px;
     transition: transform 0.45s ease;
     will-change: transform;
 }
@@ -671,11 +674,15 @@ h3 {
 .project-card {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--surface);
     box-shadow: var(--shadow);
     transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.skill-card {
+    /* use per-card variables if provided */
+    border: 1px solid var(--card-border, var(--border));
+    background: var(--card-bg, var(--surface));
 }
 
 .skill-card::before,
@@ -692,46 +699,68 @@ h3 {
 
 .skill-card:nth-child(1) {
     --card-color: var(--red);
+    --card-bg: rgba(239, 68, 68, 0.06);
+    --card-border: rgba(239, 68, 68, 0.22);
 }
 
 .skill-card:nth-child(2) {
     --card-color: var(--orange);
+    --card-bg: rgba(249, 115, 22, 0.06);
+    --card-border: rgba(249, 115, 22, 0.22);
 }
 
 .skill-card:nth-child(3) {
     --card-color: var(--yellow);
+    --card-bg: rgba(250, 204, 21, 0.06);
+    --card-border: rgba(250, 204, 21, 0.22);
 }
 
 .skill-card:nth-child(4) {
     --card-color: var(--green);
+    --card-bg: rgba(34, 197, 94, 0.06);
+    --card-border: rgba(34, 197, 94, 0.22);
 }
 
 .skill-card:nth-child(5) {
     --card-color: var(--blue);
+    --card-bg: rgba(56, 189, 248, 0.06);
+    --card-border: rgba(56, 189, 248, 0.22);
 }
 
 .skill-card:nth-child(6) {
     --card-color: var(--indigo);
+    --card-bg: rgba(99, 102, 241, 0.06);
+    --card-border: rgba(99, 102, 241, 0.22);
 }
 
 .skill-card:nth-child(7) {
     --card-color: var(--violet);
+    --card-bg: rgba(168, 85, 247, 0.06);
+    --card-border: rgba(168, 85, 247, 0.22);
 }
 
 .skill-card:nth-child(8) {
     --card-color: linear-gradient(90deg, var(--red), var(--orange));
+    --card-bg: rgba(249, 115, 22, 0.06);
+    --card-border: rgba(249, 115, 22, 0.22);
 }
 
 .skill-card:nth-child(9) {
     --card-color: linear-gradient(90deg, var(--yellow), var(--green));
+    --card-bg: rgba(250, 204, 21, 0.06);
+    --card-border: rgba(250, 204, 21, 0.22);
 }
 
 .skill-card:nth-child(10) {
     --card-color: linear-gradient(90deg, var(--blue), var(--indigo));
+    --card-bg: rgba(56, 189, 248, 0.06);
+    --card-border: rgba(56, 189, 248, 0.22);
 }
 
 .skill-card:nth-child(11) {
     --card-color: linear-gradient(90deg, var(--violet), var(--red));
+    --card-bg: rgba(168, 85, 247, 0.06);
+    --card-border: rgba(168, 85, 247, 0.22);
 }
 
 .project-card:nth-child(1) {
@@ -747,13 +776,15 @@ h3 {
 }
 
 .skill-card {
-    min-height: 285px;
-    flex: 0 0 100%;
+    /* Portrait / vertical card layout */
+    min-height: 420px;
+    flex: 0 0 260px; /* fixed card width in the horizontal carousel */
+    width: 260px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 42px 36px;
+    padding: 32px 24px;
     text-align: center;
 }
 
@@ -796,6 +827,31 @@ h3 {
     color: #07111f;
     font-size: 0.78rem;
     font-weight: 800;
+}
+
+/* Responsive: stack skill cards full-width on small viewports */
+@media (max-width: 700px) {
+    .skills-carousel {
+        width: min(100%, 100%);
+        grid-template-columns: 48px 1fr 48px;
+        gap: 12px;
+    }
+
+    .skills-grid {
+        gap: 14px;
+    }
+
+    .skill-card {
+        flex: 0 0 100%;
+        width: auto;
+        min-height: 285px;
+        padding: 42px 36px;
+    }
+
+    .skills-viewport {
+        width: 100%;
+        padding: 12px 8px;
+    }
 }
 
 .project-link {
