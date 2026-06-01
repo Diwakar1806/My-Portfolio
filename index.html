@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio website for a 4th Year B.Tech student developer.">
+    <title>Student Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="#home" class="logo">Student<span>Dev</span></a>
+
+            <button class="hamburger" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">Portfolio</p>
+                <h1>4th Year B.Tech Student Developer</h1>
+                <p class="hero-subtitle">
+                    Building practical, responsive, and database-driven web solutions with a strong foundation in frontend and backend fundamentals.
+                </p>
+                <a href="#projects" class="btn primary-btn">View My Work</a>
+            </div>
+
+            <div class="hero-visual" aria-label="Developer profile highlights">
+                <div class="code-window">
+                    <div class="window-bar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <pre><code>const developer = {
+  year: "4th B.Tech",
+  focus: "Web Development",
+  stack: ["HTML", "CSS", "JS", "PHP", "MySQL"],
+  goal: "Build useful products"
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">About Me</p>
+                <h2>Learning by building, improving by doing.</h2>
+            </div>
+
+            <article class="about-article">
+                <p>
+                    I am a 4th year B.Tech student developer with three years of academic learning, hands-on practice, and consistent growth through programming, web technologies, and database concepts. My journey has helped me understand how ideas move from classroom theory to working digital solutions.
+                </p>
+                <p>
+                    I am eager to implement my knowledge in real-world projects, sharpen my problem-solving skills, and contribute to meaningful applications that are clean, responsive, and useful for people.
+                </p>
+            </article>
+        </section>
+
+        <section class="skills section" id="skills">
+            <div class="section-heading">
+                <p class="eyebrow">Skills</p>
+                <h2>Technical Skills</h2>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <h3>HTML</h3>
+                    <p>Semantic structure, accessible markup, and clean page organization.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>CSS</h3>
+                    <p>Responsive layouts, modern styling, animation, Flexbox, and Grid.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Interactive interfaces, DOM handling, validation, and browser behavior.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>PHP</h3>
+                    <p>Server-side scripting, form handling, and dynamic web page logic.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>MySQL</h3>
+                    <p>Relational database design, queries, records, and data management.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects section" id="projects">
+            <div class="section-heading">
+                <p class="eyebrow">Projects</p>
+                <h2>Selected Work</h2>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-tag">Frontend</div>
+                    <h3>Responsive Portfolio</h3>
+                    <p>A clean personal portfolio layout focused on mobile-first structure, smooth navigation, and polished presentation.</p>
+                    <a href="#contact" class="project-link">Discuss Project</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-tag">Full Stack</div>
+                    <h3>Student Management System</h3>
+                    <p>A project placeholder for managing student records using structured forms, PHP processing, and MySQL storage.</p>
+                    <a href="#contact" class="project-link">Discuss Project</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-tag">JavaScript</div>
+                    <h3>Interactive Web App</h3>
+                    <p>A project placeholder for a browser-based tool using DOM updates, validation, and reusable interface components.</p>
+                    <a href="#contact" class="project-link">Discuss Project</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="section-heading">
+                <p class="eyebrow">Contact</p>
+                <h2>Let&apos;s Connect</h2>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" aria-describedby="subject-error">
+                    <span class="error-message" id="subject-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" aria-describedby="message-error"></textarea>
+                    <span class="error-message" id="message-error"></span>
+                </div>
+
+                <button type="submit" class="btn submit-btn">Submit Message</button>
+                <p class="success-message" id="success-message" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 StudentDev. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
