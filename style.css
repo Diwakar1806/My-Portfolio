@@ -102,8 +102,9 @@ textarea {
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    font-size: 1.35rem;
-    font-weight: 800;
+    font-family: "Trebuchet MS", Inter, Roboto, "Segoe UI", Arial, sans-serif;
+    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+    font-weight: 950;
     letter-spacing: 0;
 }
 
